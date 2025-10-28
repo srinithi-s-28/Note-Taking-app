@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Note Taking App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-choice-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .login-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .login-body {
+            padding: 50px 30px;
+        }
+
+        .choice-text {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .login-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .login-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #f9f9f9;
+        }
+
+        .login-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .login-option-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .login-option-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .login-option-desc {
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+        }
+
+        .login-option.admin:hover {
+            border-color: #ff6b6b;
+            background: #fff0f0;
+        }
+
+        .login-option.admin:hover .login-option-title {
+            color: #ff6b6b;
+        }
+
+        .login-option.user:hover {
+            border-color: #51cf66;
+            background: #f0fff4;
+        }
+
+        .login-option.user:hover .login-option-title {
+            color: #51cf66;
+        }
+
+        .login-footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            font-size: 13px;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            .login-options {
+                grid-template-columns: 1fr;
+            }
+
+            .login-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-choice-container">
+        <div class="login-header">
+            <h1>📝 Note Taking App</h1>
+            <p>Choose your login type</p>
+        </div>
+
+        <div class="login-body">
+            <div class="choice-text">
+                Select whether you are an Admin or a Regular User
+            </div>
+
+            <div class="login-options">
+                <!-- Admin Login -->
+                <a href="/login/admin" class="login-option admin">
+                    <div class="login-option-icon">👨‍💼</div>
+                    <div class="login-option-title">Admin Login</div>
+                    <div class="login-option-desc">Full access to manage all notes</div>
+                </a>
+
+                <!-- User Login -->
+                <a href="/login/user" class="login-option user">
+                    <div class="login-option-icon">👤</div>
+                    <div class="login-option-title">User Login</div>
+                    <div class="login-option-desc">View and create notes</div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
+

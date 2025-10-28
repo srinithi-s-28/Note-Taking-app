@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note Taking App - Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>📝 Note Taking App</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/users">Users</a></li>
+                <li><a href="/notes">Notes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Welcome to Your Personal Note Management System</h1>
+            <p>Create, organize, and manage your notes efficiently</p>
+            <div class="hero-buttons">
+                <a href="/users" class="btn btn-primary">Manage Users</a>
+                <a href="/notes" class="btn btn-secondary">View Notes</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">👤</div>
+                <h3>User Management</h3>
+                <p>Register and manage multiple users with ease</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Note Creation</h3>
+                <p>Create and edit notes with titles, content, and categories</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Search & Filter</h3>
+                <p>Find notes quickly by title, category, or date</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏷️</div>
+                <h3>Categorization</h3>
+                <p>Organize notes with custom categories and tags</p>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h2>Quick Stats</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalUsers">0</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalNotes">0</h3>
+                    <p>Total Notes</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="recentNotes">0</h3>
+                    <p>Recent Notes (7 days)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/home.js"></script>
+</body>
+</html>
+

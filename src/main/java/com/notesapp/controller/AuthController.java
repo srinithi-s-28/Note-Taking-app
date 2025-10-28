@@ -1,0 +1,44 @@
+package com.notesapp.controller;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+@RestController
+@RequestMapping("/api/auth")
+@Slf4j
+@CrossOrigin(origins = "*")
+public class AuthController {
+
+    /**
+     * Get current user information
+     * GET /api/auth/user
+     */
+    @GetMapping("/user")
+    public ResponseEntity<Map<String, Object>> getCurrentUser(Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return ResponseEntity.status(401).build();
+        }
+
+        Map<String, Object> userInfo = new HashMap<>();
+        userInfo.put("username", authentication.getName());
+        userInfo.put("roles", authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .collect(Collectors.toList()));
+        userInfo.put("isAdmin", authentication.getAuthorities().stream()
+                .anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN")));
+
+        log.info("Current user: {}", authentication.getName());
+        return ResponseEntity.ok(userInfo);
+    }
+}
+
